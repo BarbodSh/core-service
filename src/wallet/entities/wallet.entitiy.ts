@@ -1,11 +1,15 @@
 import { User } from 'src/users/entities/user.entity';
-import { Entity, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity()
 export class Wallet {
-    @PrimaryGeneratedColumn()
-    id:number
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @OneToOne(()=>User,(user)=>user.wallet)
-    user:User
+  @Column({ type: 'int' })
+  balance: number;
+
+  @OneToOne(() => User, (user) => user.wallet)
+  @JoinColumn()
+  user: User;
 }
